@@ -1,0 +1,110 @@
+:root {
+  --ink: #e7e2d4;
+  --bg: #12160f;
+  --shut: #9eb0c2;
+  --open: #e6ff55;
+  --line: #2c3324;
+  --muted: #a39b8a;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+header, main, footer {
+  width: min(760px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px 28px;
+  align-items: end;
+  padding: 28px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 48px;
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+}
+
+.lede { margin: 0; color: var(--muted); max-width: 42ch; }
+
+.lamp {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(92px, 18vw, 168px);
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  margin: 18px 0 0;
+}
+
+.lamp.shut { color: var(--shut); }
+.lamp.open { color: var(--open); }
+
+.when, #status, footer p { color: var(--muted); }
+
+section { margin-top: 28px; }
+
+h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+input, select, textarea, button { font: inherit; color: var(--ink); }
+
+input, select, textarea {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+
+select { border: 1px solid var(--line); padding: 8px; }
+textarea { width: 100%; min-height: 96px; margin-top: 12px; resize: vertical; }
+#hours, #giveAmount, #takeAmount { width: 10ch; }
+
+button {
+  background: var(--ink);
+  color: var(--bg);
+  border: 0;
+  padding: 8px 12px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+footer {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding: 16px 0 36px;
+}
+
+a { color: inherit; }
+
+@media (max-width: 720px) {
+  header { display: block; }
+  header button { margin-top: 12px; }
+}

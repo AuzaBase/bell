@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bell — cash session orders on Base</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">Bell</div>
+    <p class="lede">A pool will trade a stock token at 2am. A Bell order cannot. It fills only while the New York cash session is open.</p>
+    <button id="connect" type="button">Connect wallet</button>
+  </header>
+  <main>
+    <p id="lamp" class="lamp">—</p>
+    <p id="when" class="when">Reading the session from Base.</p>
+    <section>
+      <h2>Sign an order</h2>
+      <p>Nothing moves when you sign. The tokens stay in the two wallets until a taker fills it, and that fill burns 1 BELL from the maker.</p>
+      <label>You give</label>
+      <div class="row">
+        <select id="givePreset"></select>
+        <input id="giveAmount" value="1" inputmode="decimal">
+      </div>
+      <label>You take</label>
+      <div class="row">
+        <select id="takePreset"></select>
+        <input id="takeAmount" value="100" inputmode="decimal">
+      </div>
+      <label for="hours">Good for, hours</label>
+      <input id="hours" value="6" inputmode="numeric">
+      <div class="row">
+        <button id="sign" type="button">Sign</button>
+        <button id="bump" type="button">Cancel open orders</button>
+      </div>
+      <textarea id="payload" readonly placeholder="The signed order shows up here."></textarea>
+    </section>
+    <section>
+      <h2>Fill an order</h2>
+      <p>Paste a signed order. The fill reverts if New York is shut, the order expired, or the nonce was cancelled.</p>
+      <textarea id="incoming" placeholder="Paste the signed order."></textarea>
+      <button id="fill" type="button">Fill</button>
+    </section>
+    <p id="status"></p>
+  </main>
+  <footer>
+    <p>The session is Monday to Friday, 9:30 to 16:00 New York time, skipping the standard holidays. A day that closes early is still treated as open until 16:00. Bell does not hold tokens between orders and it pays no yield. Unaudited.</p>
+    <p id="links"></p>
+  </footer>
+  <script src="/config.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

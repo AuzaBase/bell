@@ -1,0 +1,1 @@
+window.BELL = { contract: "0xdaB57ADc6B43276F20726694FF9Cf3A9ac70cC74", token: "0x47F54DB605801c495e818c2FBEf84eb84362cCcc", chainId: 8453 };
